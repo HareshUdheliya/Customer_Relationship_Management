@@ -197,87 +197,114 @@ namespace CRM_PROJECT
             da.Fill(ds);
 
             DataTable dt = ds.Tables[0];
-            string html = "";
             decimal openValue = 0;
+
+            // one row per stage = one column of the board
+            DataTable board = new DataTable();
+            board.Columns.Add("Stage");
+            board.Columns.Add("Icon");
+            board.Columns.Add("Color");
+            board.Columns.Add("Count", typeof(int));
+            board.Columns.Add("SumText");
 
             for (int i = 0; i < stages.Length; i++)
             {
                 DataRow[] rows = dt.Select("Status = '" + stages[i] + "'");
 
                 decimal sum = 0;
-                string cards = "";
-
                 foreach (DataRow r in rows)
-                {
                     sum += Convert.ToDecimal(r["Value"]);
-                    cards += makeCard(r, i);
-                }
 
                 // value of leads that are still open (not Won / Lost)
                 if (stages[i] != "Won" && stages[i] != "Lost")
                     openValue += sum;
 
-                if (cards == "")
-                    cards = "<div class='kb-empty'>No leads</div>";
-
-                html += "<div class='kb-col'>"
-                    + "<div class='kb-head' style='border-top-color:" + colors[i] + "'>"
-                    + "<div><i class='bx " + icons[i] + "' style='color:" + colors[i] + "'></i> <strong>" + stages[i] + "</strong></div>"
-                    + "<span class='kb-count'>" + rows.Length + "</span></div>"
-                    + "<div class='kb-sum'>Rs. " + sum.ToString("N0") + "</div>"
-                    + cards + "</div>";
+                board.Rows.Add(stages[i], icons[i], colors[i], rows.Length, sum.ToString("N0"));
             }
 
-            litBoard.Text = html;
+            // extra display columns used by the card template
+            dt.Columns.Add("Color");
+            dt.Columns.Add("ValueText");
+            dt.Columns.Add("OwnerText");
+            foreach (DataRow r in dt.Rows)
+            {
+                int idx = Array.IndexOf(stages, r["Status"].ToString());
+                r["Color"] = idx >= 0 ? colors[idx] : colors[0];
+                r["ValueText"] = Convert.ToDecimal(r["Value"]).ToString("N0");
+                string owner = r["OwnerName"].ToString();
+                r["OwnerText"] = owner == "" ? "Unassigned" : owner;
+            }
+            boardData = dt;
+
+            rptBoard.DataSource = board;
+            rptBoard.DataBind();
+
             litTotalValue.Text = openValue.ToString("N0");
         }
 
-        // html of one lead card. index = position of its stage in the stages array
-        string makeCard(DataRow r, int index)
+        DataTable boardData;
+
+        // fills the lead cards of one stage column
+        protected void rptBoard_ItemDataBound(object sender, System.Web.UI.WebControls.RepeaterItemEventArgs e)
         {
-            string id = r["Id"].ToString();
-            string company = r["Company"].ToString();
-            string owner = r["OwnerName"].ToString();
-            if (owner == "") owner = "Unassigned";
+            if (e.Item.ItemType != System.Web.UI.WebControls.ListItemType.Item &&
+                e.Item.ItemType != System.Web.UI.WebControls.ListItemType.AlternatingItem)
+                return;
 
-            string card = "<div class='kb-card' style='border-left-color:" + colors[index] + "'>"
-                + "<div class='kb-name'>" + Server.HtmlEncode(r["LeadName"].ToString()) + "</div>";
+            int index = e.Item.ItemIndex;   // position of this stage in the stages array
 
-            if (company != "")
-                card += "<div class='kb-line'><i class='bx bx-building-house'></i> " + Server.HtmlEncode(company) + "</div>";
+            DataView dv = new DataView(boardData, "Status = '" + stages[index] + "'", "", DataViewRowState.CurrentRows);
 
-            card += "<div class='kb-line'><i class='bx bx-rupee'></i> " + Convert.ToDecimal(r["Value"]).ToString("N0") + "</div>"
-                + "<div class='kb-line'><i class='bx bx-user'></i> " + Server.HtmlEncode(owner) + "</div>";
+            System.Web.UI.WebControls.Repeater rptCards = (System.Web.UI.WebControls.Repeater)e.Item.FindControl("rptCards");
+            rptCards.DataSource = dv;
+            rptCards.DataBind();
 
-            if (r["Source"].ToString() != "")
-                card += "<span class='badge st-New'>" + Server.HtmlEncode(r["Source"].ToString()) + "</span>";
+            e.Item.FindControl("phEmpty").Visible = (dv.Count == 0);
 
-            // action row : previous stage, next stage, convert
-            card += "<div class='kb-actions'>";
-
-            if (index > 0 && index <= 4)
-                card += "<a href='Pipeline.aspx?move=" + id + "&to=" + stages[index - 1] + "' class='crm-act crm-act-edit' title='Move to " + stages[index - 1] + "'><i class='bx bx-chevron-left'></i></a>";
-
-            if (index < 3)
-                card += "<a href='Pipeline.aspx?move=" + id + "&to=" + stages[index + 1] + "' class='crm-act crm-act-edit' title='Move to " + stages[index + 1] + "'><i class='bx bx-chevron-right'></i></a>";
-
-            if (index == 3)
+            for (int n = 0; n < rptCards.Items.Count; n++)
             {
-                card += "<a href='Pipeline.aspx?move=" + id + "&to=Won' class='crm-act crm-act-ok' title='Mark as Won'><i class='bx bx-trophy'></i></a>";
-                card += "<a href='Pipeline.aspx?move=" + id + "&to=Lost' class='crm-act crm-act-del' title='Mark as Lost'><i class='bx bx-x'></i></a>";
+                System.Web.UI.WebControls.RepeaterItem card = rptCards.Items[n];
+                DataRowView row = dv[n];
+                string id = row["Id"].ToString();
+
+                card.FindControl("phCompany").Visible = row["Company"].ToString() != "";
+                card.FindControl("phSource").Visible = row["Source"].ToString() != "";
+
+                // action row : previous stage, next stage, won, lost, convert, re-open
+                System.Web.UI.WebControls.HyperLink prev = (System.Web.UI.WebControls.HyperLink)card.FindControl("hlPrev");
+                System.Web.UI.WebControls.HyperLink next = (System.Web.UI.WebControls.HyperLink)card.FindControl("hlNext");
+                System.Web.UI.WebControls.HyperLink won = (System.Web.UI.WebControls.HyperLink)card.FindControl("hlWon");
+                System.Web.UI.WebControls.HyperLink lost = (System.Web.UI.WebControls.HyperLink)card.FindControl("hlLost");
+                System.Web.UI.WebControls.HyperLink convert = (System.Web.UI.WebControls.HyperLink)card.FindControl("hlConvert");
+                System.Web.UI.WebControls.HyperLink reopen = (System.Web.UI.WebControls.HyperLink)card.FindControl("hlReopen");
+
+                prev.Visible = (index > 0 && index <= 4);
+                if (prev.Visible)
+                {
+                    prev.NavigateUrl = "~/Pipeline.aspx?move=" + id + "&to=" + stages[index - 1];
+                    prev.ToolTip = "Move to " + stages[index - 1];
+                }
+
+                next.Visible = (index < 3);
+                if (next.Visible)
+                {
+                    next.NavigateUrl = "~/Pipeline.aspx?move=" + id + "&to=" + stages[index + 1];
+                    next.ToolTip = "Move to " + stages[index + 1];
+                }
+
+                won.Visible = (index == 3);
+                won.NavigateUrl = "~/Pipeline.aspx?move=" + id + "&to=Won";
+
+                lost.Visible = (index <= 3);
+                lost.NavigateUrl = "~/Pipeline.aspx?move=" + id + "&to=Lost";
+
+                convert.Visible = (index == 4);
+                convert.NavigateUrl = "~/Pipeline.aspx?convert=" + id;
+                convert.Attributes["onclick"] = "return confirm('Convert this lead into a customer?');";
+
+                reopen.Visible = (index == 5);
+                reopen.NavigateUrl = "~/Pipeline.aspx?move=" + id + "&to=New";
             }
-
-            if (index == 4)
-                card += "<a href='Pipeline.aspx?convert=" + id + "' class='crm-act crm-act-ok' title='Convert to Customer' onclick=\"return confirm('Convert this lead into a customer?');\"><i class='bx bx-user-check'></i></a>";
-
-            if (index == 5)
-                card += "<a href='Pipeline.aspx?move=" + id + "&to=New' class='crm-act crm-act-edit' title='Re-open as New'><i class='bx bx-refresh'></i></a>";
-
-            if (index < 3)
-                card += "<a href='Pipeline.aspx?move=" + id + "&to=Lost' class='crm-act crm-act-del' title='Mark as Lost'><i class='bx bx-x'></i></a>";
-
-            card += "</div></div>";
-            return card;
         }
     }
 }

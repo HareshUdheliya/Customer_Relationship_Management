@@ -24,8 +24,8 @@
             </div>
         </div>
         <div class="d-flex gap-2 flex-wrap">
-            <a href="Customers.aspx" class="btn btn-light"><i class="bx bx-arrow-back me-1"></i>Back to Customers</a>
-            <a href="Documents.aspx" class="btn btn-light"><i class="bx bx-upload me-1"></i>Upload Document</a>
+            <asp:HyperLink runat="server" NavigateUrl="~/Customers.aspx" CssClass="btn btn-light"><i class="bx bx-arrow-back me-1"></i>Back to Customers</asp:HyperLink>
+            <asp:HyperLink runat="server" NavigateUrl="~/Documents.aspx" CssClass="btn btn-light"><i class="bx bx-upload me-1"></i>Upload Document</asp:HyperLink>
         </div>
     </div>
 
@@ -88,11 +88,11 @@
                 <div class="card-body">
                     <asp:Panel ID="pnlFollow" runat="server" DefaultButton="btnAddFollowup">
                         <div class="mb-3">
-                            <label class="form-label">Date <span class="text-danger">*</span></label>
+                            <asp:Label runat="server" AssociatedControlID="txtFDate" CssClass="form-label">Date <span class="text-danger">*</span></asp:Label>
                             <asp:TextBox ID="txtFDate" runat="server" TextMode="Date" CssClass="form-control" />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Mode</label>
+                            <asp:Label runat="server" AssociatedControlID="ddlFMode" CssClass="form-label">Mode</asp:Label>
                             <asp:DropDownList ID="ddlFMode" runat="server" CssClass="form-select">
                                 <asp:ListItem>Call</asp:ListItem>
                                 <asp:ListItem>Email</asp:ListItem>
@@ -101,7 +101,7 @@
                             </asp:DropDownList>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Remarks</label>
+                            <asp:Label runat="server" AssociatedControlID="txtFRemarks" CssClass="form-label">Remarks</asp:Label>
                             <asp:TextBox ID="txtFRemarks" runat="server" TextMode="MultiLine" Rows="2" CssClass="form-control" placeholder="What to discuss?" />
                         </div>
                         <asp:LinkButton ID="btnAddFollowup" runat="server" CssClass="btn btn-primary w-100" OnClick="btnAddFollowup_Click"><i class="bx bx-plus me-1"></i>Add Follow-Up</asp:LinkButton>
@@ -116,11 +116,11 @@
                 <div class="card-body">
                     <asp:Panel ID="pnlNote" runat="server" DefaultButton="btnAddNote">
                         <div class="mb-3">
-                            <label class="form-label">Title <span class="text-danger">*</span></label>
+                            <asp:Label runat="server" AssociatedControlID="txtNTitle" CssClass="form-label">Title <span class="text-danger">*</span></asp:Label>
                             <asp:TextBox ID="txtNTitle" runat="server" CssClass="form-control" placeholder="e.g. Price discussion" />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Note <span class="text-danger">*</span></label>
+                            <asp:Label runat="server" AssociatedControlID="txtNText" CssClass="form-label">Note <span class="text-danger">*</span></asp:Label>
                             <asp:TextBox ID="txtNText" runat="server" TextMode="MultiLine" Rows="3" CssClass="form-control" placeholder="Write note..." />
                         </div>
                         <asp:LinkButton ID="btnAddNote" runat="server" CssClass="btn btn-primary w-100" OnClick="btnAddNote_Click"><i class="bx bx-plus me-1"></i>Add Note</asp:LinkButton>
@@ -135,7 +135,7 @@
             <div class="card crm-panel mb-4">
                 <div class="card-header crm-panel-head d-flex justify-content-between align-items-center">
                     <h5 class="mb-0"><i class="bx bx-calendar-check me-2"></i>Follow-Ups</h5>
-                    <a href="FollowupCalendar.aspx" class="btn btn-sm btn-label-secondary"><i class="bx bx-calendar me-1"></i>Calendar</a>
+                    <asp:HyperLink runat="server" NavigateUrl="~/FollowupCalendar.aspx" CssClass="btn btn-sm btn-label-secondary"><i class="bx bx-calendar me-1"></i>Calendar</asp:HyperLink>
                 </div>
                 <div class="table-responsive">
                     <asp:GridView ID="gvFollowups" runat="server" AutoGenerateColumns="False" DataKeyNames="Id"
@@ -197,7 +197,7 @@
                             <asp:BoundField DataField="UploadedDate" HeaderText="Date" DataFormatString="{0:dd MMM yyyy}" HtmlEncode="false" />
                             <asp:TemplateField HeaderText="Download">
                                 <ItemTemplate>
-                                    <a href='<%# "Uploads/" + Eval("FilePath") %>' target="_blank" download class="crm-act crm-act-ok" title="Download"><i class="bx bx-download"></i></a>
+                                    <asp:HyperLink runat="server" NavigateUrl='<%# "~/Uploads/" + Eval("FilePath") %>' Target="_blank" download="" CssClass="crm-act crm-act-ok" ToolTip="Download"><i class="bx bx-download"></i></asp:HyperLink>
                                 </ItemTemplate>
                             </asp:TemplateField>
                         </Columns>

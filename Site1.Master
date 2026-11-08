@@ -28,35 +28,35 @@
                 <asp:PlaceHolder ID="phSidebar" runat="server">
                     <aside id="layout-menu" class="layout-menu menu-vertical menu">
                         <div class="app-brand demo">
-                            <a href="Default.aspx" class="app-brand-link">
+                            <asp:HyperLink runat="server" NavigateUrl="~/Default.aspx" CssClass="app-brand-link">
                                 <i class="bx bx-bxs-dashboard" style="font-size: 26px; color: #696cff; margin-right: 8px"></i>
                                 <span class="app-brand-text menu-text fw-bold">CRM <span>System</span></span>
-                            </a>
+                            </asp:HyperLink>
                         </div>
                         <div class="menu-inner-shadow"></div>
                         <ul class="menu-inner py-1">
                             <li class="menu-item">
-                                <a href="Default.aspx" class="menu-link" id="navDashboardLink" runat="server">
+                                <asp:HyperLink ID="navDashboardLink" runat="server" NavigateUrl="~/Default.aspx" CssClass="menu-link">
                                     <i class="menu-icon bx bx-bxs-dashboard"></i>
                                     <div>Dashboard</div>
-                                </a>
+                                </asp:HyperLink>
                             </li>
                             <li class="menu-header small text-uppercase"><span class="menu-header-text">CRM Modules</span></li>
-                            <li class="menu-item"><a href="Customers.aspx" class="menu-link"><i class="menu-icon bx bx-user"></i><div>Customers</div></a></li>
-                            <li class="menu-item"><a href="Leads.aspx" class="menu-link"><i class="menu-icon bx bx-target-lock"></i><div>Leads</div></a></li>
-                            <li class="menu-item"><a href="Pipeline.aspx" class="menu-link"><i class="menu-icon bx bx-columns"></i><div>Lead Pipeline</div></a></li>
-                            <li class="menu-item"><a href="Tasks.aspx" class="menu-link"><i class="menu-icon bx bx-task"></i><div>Tasks</div></a></li>
-                            <li class="menu-item"><a href="Followups.aspx" class="menu-link"><i class="menu-icon bx bx-calendar-check"></i><div>Follow-Ups</div></a></li>
-                            <li class="menu-item"><a href="FollowupCalendar.aspx" class="menu-link"><i class="menu-icon bx bx-calendar"></i><div>Follow-Up Calendar</div></a></li>
-                            <li class="menu-item"><a href="Notes.aspx" class="menu-link"><i class="menu-icon bx bx-note"></i><div>Customer Notes</div></a></li>
-                            <li class="menu-item"><a href="Documents.aspx" class="menu-link"><i class="menu-icon bx bx-folder"></i><div>Documents</div></a></li>
+                            <li class="menu-item"><asp:HyperLink runat="server" NavigateUrl="~/Customers.aspx" CssClass="menu-link"><i class="menu-icon bx bx-user"></i><div>Customers</div></asp:HyperLink></li>
+                            <li class="menu-item"><asp:HyperLink runat="server" NavigateUrl="~/Leads.aspx" CssClass="menu-link"><i class="menu-icon bx bx-target-lock"></i><div>Leads</div></asp:HyperLink></li>
+                            <li class="menu-item"><asp:HyperLink runat="server" NavigateUrl="~/Pipeline.aspx" CssClass="menu-link"><i class="menu-icon bx bx-columns"></i><div>Lead Pipeline</div></asp:HyperLink></li>
+                            <li class="menu-item"><asp:HyperLink runat="server" NavigateUrl="~/Tasks.aspx" CssClass="menu-link"><i class="menu-icon bx bx-task"></i><div>Tasks</div></asp:HyperLink></li>
+                            <li class="menu-item"><asp:HyperLink runat="server" NavigateUrl="~/Followups.aspx" CssClass="menu-link"><i class="menu-icon bx bx-calendar-check"></i><div>Follow-Ups</div></asp:HyperLink></li>
+                            <li class="menu-item"><asp:HyperLink runat="server" NavigateUrl="~/FollowupCalendar.aspx" CssClass="menu-link"><i class="menu-icon bx bx-calendar"></i><div>Follow-Up Calendar</div></asp:HyperLink></li>
+                            <li class="menu-item"><asp:HyperLink runat="server" NavigateUrl="~/Notes.aspx" CssClass="menu-link"><i class="menu-icon bx bx-note"></i><div>Customer Notes</div></asp:HyperLink></li>
+                            <li class="menu-item"><asp:HyperLink runat="server" NavigateUrl="~/Documents.aspx" CssClass="menu-link"><i class="menu-icon bx bx-folder"></i><div>Documents</div></asp:HyperLink></li>
 
                             <asp:PlaceHolder ID="phAdminMenu" runat="server">
                                 <li class="menu-header small text-uppercase"><span class="menu-header-text">Administration</span></li>
-                                <li class="menu-item"><a href="Employees.aspx" class="menu-link"><i class="menu-icon bx bx-group"></i><div>Employees</div></a></li>
-                                <li class="menu-item"><a href="Reports.aspx" class="menu-link"><i class="menu-icon bx bx-bar-chart-alt-2"></i><div>Reports</div></a></li>
-                                <li class="menu-item"><a href="ActivityLog.aspx" class="menu-link"><i class="menu-icon bx bx-history"></i><div>Activity Log</div></a></li>
-                                <li class="menu-item"><a href="UserManagement.aspx" class="menu-link"><i class="menu-icon bx bx-user-circle"></i><div>User Management</div></a></li>
+                                <li class="menu-item"><asp:HyperLink runat="server" NavigateUrl="~/Employees.aspx" CssClass="menu-link"><i class="menu-icon bx bx-group"></i><div>Employees</div></asp:HyperLink></li>
+                                <li class="menu-item"><asp:HyperLink runat="server" NavigateUrl="~/Reports.aspx" CssClass="menu-link"><i class="menu-icon bx bx-bar-chart-alt-2"></i><div>Reports</div></asp:HyperLink></li>
+                                <li class="menu-item"><asp:HyperLink runat="server" NavigateUrl="~/ActivityLog.aspx" CssClass="menu-link"><i class="menu-icon bx bx-history"></i><div>Activity Log</div></asp:HyperLink></li>
+                                <li class="menu-item"><asp:HyperLink runat="server" NavigateUrl="~/UserManagement.aspx" CssClass="menu-link"><i class="menu-icon bx bx-user-circle"></i><div>User Management</div></asp:HyperLink></li>
                             </asp:PlaceHolder>
                         </ul>
                     </aside>
@@ -68,36 +68,48 @@
                     <%-- NAVBAR : only shown when user is logged in --%>
                     <asp:PlaceHolder ID="phNavbar" runat="server">
                         <nav class="layout-navbar container-fluid navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
-                            <button type="button" class="crm-menu-btn" id="crmMenuBtn"><i class="bx bx-menu"></i></button>
+                            <asp:LinkButton ID="crmMenuBtn" runat="server" ClientIDMode="Static" CssClass="crm-menu-btn" CausesValidation="false" OnClientClick="return false;"><i class="bx bx-menu"></i></asp:LinkButton>
 
                             <div class="navbar-nav-right d-flex align-items-center w-100" id="navbar-collapse">
                                 <ul class="navbar-nav flex-row align-items-center ms-auto">
 
                                     <li class="nav-item dropdown me-3">
-                                        <a class="nav-link position-relative" href="javascript:void(0);" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <asp:HyperLink runat="server" NavigateUrl="javascript:void(0);" CssClass="nav-link position-relative" data-bs-toggle="dropdown" aria-expanded="false">
                                             <i class="bx bx-bell bx-sm"></i>
-                                            <asp:Literal ID="litNotifCount" runat="server" />
-                                        </a>
+                                            <asp:Label ID="lblNotifCount" runat="server" CssClass="crm-notif-badge" Visible="false" />
+                                        </asp:HyperLink>
                                         <ul class="dropdown-menu dropdown-menu-end crm-notif-menu p-2">
                                             <li class="px-2 py-1 text-muted small fw-semibold">Notifications</li>
                                             <li><hr class="dropdown-divider my-1" /></li>
-                                            <asp:Literal ID="litNotifItems" runat="server" />
+                                            <asp:PlaceHolder ID="phNotifTasks" runat="server" Visible="false">
+                                                <li>
+                                                    <asp:HyperLink ID="hlNotifTasks" runat="server" NavigateUrl="~/Tasks.aspx" CssClass="dropdown-item"><i class="bx bx-task me-2 text-warning"></i><asp:Literal ID="litNotifTasks" runat="server" /></asp:HyperLink>
+                                                </li>
+                                            </asp:PlaceHolder>
+                                            <asp:PlaceHolder ID="phNotifFollowups" runat="server" Visible="false">
+                                                <li>
+                                                    <asp:HyperLink ID="hlNotifFollowups" runat="server" NavigateUrl="~/Followups.aspx" CssClass="dropdown-item"><i class="bx bx-calendar-check me-2 text-info"></i><asp:Literal ID="litNotifFollowups" runat="server" /></asp:HyperLink>
+                                                </li>
+                                            </asp:PlaceHolder>
+                                            <asp:PlaceHolder ID="phNotifNone" runat="server" Visible="false">
+                                                <li class="px-2 py-3 text-center text-muted small">No new notifications</li>
+                                            </asp:PlaceHolder>
                                         </ul>
                                     </li>
 
                                     <li class="nav-item dropdown">
-                                        <a class="nav-link d-flex align-items-center gap-2" href="javascript:void(0);" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <asp:HyperLink runat="server" NavigateUrl="javascript:void(0);" CssClass="nav-link d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
                                             <span class="avatar avatar-sm"><span class="avatar-initial rounded-circle bg-primary"><asp:Literal ID="litNavUserInitial" runat="server" /></span></span>
                                             <span class="d-none d-md-inline fw-semibold"><asp:Literal ID="litNavUserName" runat="server" /></span>
                                             <i class="bx bx-chevron-down"></i>
-                                        </a>
+                                        </asp:HyperLink>
                                         <ul class="dropdown-menu dropdown-menu-end">
                                             <li class="px-3 py-2">
                                                 <strong><asp:Literal ID="litNavUserNameFull" runat="server" /></strong>
                                                 <div class="text-muted small"><asp:Literal ID="litNavUserRole" runat="server" /></div>
                                             </li>
                                             <li><hr class="dropdown-divider" /></li>
-                                            <li><a class="dropdown-item" href="Profile.aspx"><i class="bx bx-user me-2"></i>My Profile</a></li>
+                                            <li><asp:HyperLink runat="server" NavigateUrl="~/Profile.aspx" CssClass="dropdown-item"><i class="bx bx-user me-2"></i>My Profile</asp:HyperLink></li>
                                             <li><hr class="dropdown-divider" /></li>
                                             <li>
                                                 <asp:LinkButton runat="server" ID="btnLogout" CssClass="dropdown-item text-danger" OnClick="btnLogout_Click" CausesValidation="false"><i class="bx bx-log-out me-2"></i>Logout</asp:LinkButton>

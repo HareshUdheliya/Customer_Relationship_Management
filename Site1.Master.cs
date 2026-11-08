@@ -50,9 +50,9 @@ namespace CRM_PROJECT
             phAdminMenu.Visible = isAdmin;
 
             if (isAdmin)
-                navDashboardLink.HRef = "Default.aspx";
+                navDashboardLink.NavigateUrl = "~/Default.aspx";
             else
-                navDashboardLink.HRef = "UserDashboard.aspx";
+                navDashboardLink.NavigateUrl = "~/UserDashboard.aspx";
 
             loadNotifications(isAdmin);
         }
@@ -96,20 +96,25 @@ namespace CRM_PROJECT
             int total = pendingTasks + dueFollowups;
 
             if (total > 0)
-                litNotifCount.Text = "<span class='crm-notif-badge'>" + total + "</span>";
-
-            string items = "";
+            {
+                lblNotifCount.Text = total.ToString();
+                lblNotifCount.Visible = true;
+            }
 
             if (pendingTasks > 0)
-                items += "<li><a class='dropdown-item' href='Tasks.aspx'><i class='bx bx-task me-2 text-warning'></i>" + pendingTasks + " pending task(s)</a></li>";
+            {
+                litNotifTasks.Text = pendingTasks + " pending task(s)";
+                phNotifTasks.Visible = true;
+            }
 
             if (dueFollowups > 0)
-                items += "<li><a class='dropdown-item' href='Followups.aspx'><i class='bx bx-calendar-check me-2 text-info'></i>" + dueFollowups + " follow-up(s) due</a></li>";
+            {
+                litNotifFollowups.Text = dueFollowups + " follow-up(s) due";
+                phNotifFollowups.Visible = true;
+            }
 
-            if (items == "")
-                items = "<li class='px-2 py-3 text-center text-muted small'>No new notifications</li>";
-
-            litNotifItems.Text = items;
+            if (pendingTasks == 0 && dueFollowups == 0)
+                phNotifNone.Visible = true;
         }
 
         protected void btnLogout_Click(object sender, EventArgs e)

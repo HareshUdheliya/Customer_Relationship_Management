@@ -14,7 +14,7 @@
         <span class="text-muted">See all calls, meetings and emails planned for each day.</span>
       </div>
     </div>
-    <a href="Followups.aspx" class="btn btn-primary"><i class="bx bx-plus me-1"></i>Add Follow-Up</a>
+    <asp:HyperLink runat="server" NavigateUrl="~/Followups.aspx" CssClass="btn btn-primary"><i class="bx bx-plus me-1"></i>Add Follow-Up</asp:HyperLink>
   </div>
 
   <div class="row g-4">
@@ -35,7 +35,7 @@
             <span><i class="cal-dot cal-Cancelled"></i> Cancelled</span>
           </div>
           <div class="table-responsive">
-            <asp:Literal ID="litCalendar" runat="server" />
+            <asp:PlaceHolder ID="phCalendar" runat="server" />
           </div>
         </div>
       </div>
@@ -44,11 +44,33 @@
     <div class="col-xl-3">
       <div class="card crm-panel mb-4">
         <div class="card-header crm-panel-head"><h5 class="mb-0"><i class="bx bx-sun me-2"></i>Today</h5></div>
-        <div class="card-body"><asp:Literal ID="litToday" runat="server" /></div>
+        <div class="card-body">
+          <asp:Repeater ID="rptToday" runat="server" EnableViewState="false">
+            <HeaderTemplate><ul class="crm-feed"></HeaderTemplate>
+            <ItemTemplate>
+              <li><div class="dot"><i class='bx <%# Eval("Icon") %>'></i></div><div>
+                <asp:HyperLink runat="server" NavigateUrl='<%# "~/CustomerDetails.aspx?id=" + Eval("CustomerId") %>' Text='<%# Server.HtmlEncode(Convert.ToString(Eval("FullName"))) %>' />
+                <div><small><%#: Eval("Sub") %></small></div></div></li>
+            </ItemTemplate>
+            <FooterTemplate></ul></FooterTemplate>
+          </asp:Repeater>
+          <asp:Panel ID="pnlTodayEmpty" runat="server" CssClass="text-muted small" Visible="false">Nothing planned for today.</asp:Panel>
+        </div>
       </div>
       <div class="card crm-panel">
         <div class="card-header crm-panel-head"><h5 class="mb-0"><i class="bx bx-error-circle me-2 text-danger"></i>Overdue</h5></div>
-        <div class="card-body"><asp:Literal ID="litOverdue" runat="server" /></div>
+        <div class="card-body">
+          <asp:Repeater ID="rptOverdue" runat="server" EnableViewState="false">
+            <HeaderTemplate><ul class="crm-feed"></HeaderTemplate>
+            <ItemTemplate>
+              <li><div class="dot"><i class='bx <%# Eval("Icon") %>'></i></div><div>
+                <asp:HyperLink runat="server" NavigateUrl='<%# "~/CustomerDetails.aspx?id=" + Eval("CustomerId") %>' Text='<%# Server.HtmlEncode(Convert.ToString(Eval("FullName"))) %>' />
+                <div><small><%#: Eval("Sub") %></small></div></div></li>
+            </ItemTemplate>
+            <FooterTemplate></ul></FooterTemplate>
+          </asp:Repeater>
+          <asp:Panel ID="pnlOverdueEmpty" runat="server" CssClass="text-muted small" Visible="false">No overdue follow-ups. Great!</asp:Panel>
+        </div>
       </div>
     </div>
   </div>

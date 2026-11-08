@@ -30,15 +30,15 @@
       <asp:Panel ID="pnlForm" runat="server" DefaultButton="btnSave">
         <div class="row g-3">
         <div class="col-md-6">
-          <label class="form-label">Customer <span class="text-danger">*</span></label>
+          <asp:Label runat="server" AssociatedControlID="ddlCustomerId" CssClass="form-label">Customer <span class="text-danger">*</span></asp:Label>
           <asp:DropDownList ID="ddlCustomerId" runat="server" CssClass="form-select"></asp:DropDownList>
         </div>
         <div class="col-md-6">
-          <label class="form-label">Note Title <span class="text-danger">*</span></label>
+          <asp:Label runat="server" AssociatedControlID="txtTitle" CssClass="form-label">Note Title <span class="text-danger">*</span></asp:Label>
           <asp:TextBox ID="txtTitle" runat="server" CssClass="form-control" placeholder="e.g. Price discussion" />
         </div>
         <div class="col-12">
-          <label class="form-label">Note <span class="text-danger">*</span></label>
+          <asp:Label runat="server" AssociatedControlID="txtNoteText" CssClass="form-label">Note <span class="text-danger">*</span></asp:Label>
           <asp:TextBox ID="txtNoteText" runat="server" CssClass="form-control" TextMode="MultiLine" Rows="3" placeholder="Write your note here..." />
         </div>
         </div>

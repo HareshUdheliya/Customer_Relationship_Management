@@ -52,7 +52,7 @@
 
                         <div class="mb-3">
 
-                            <label class="form-label">Full Name</label>
+                            <asp:Label runat="server" AssociatedControlID="txtFullName" CssClass="form-label">Full Name</asp:Label>
 
                             <asp:TextBox
                                 ID="txtFullName"
@@ -65,7 +65,7 @@
 
                         <div class="mb-3">
 
-                            <label class="form-label">Email</label>
+                            <asp:Label runat="server" AssociatedControlID="txtEmail" CssClass="form-label">Email</asp:Label>
 
                             <asp:TextBox
                                 ID="txtEmail"
@@ -79,7 +79,7 @@
 
                         <div class="mb-3">
 
-                            <label class="form-label">Phone</label>
+                            <asp:Label runat="server" AssociatedControlID="txtPhone" CssClass="form-label">Phone</asp:Label>
 
                             <asp:TextBox
                                 ID="txtPhone"
@@ -93,7 +93,7 @@
 
                         <div class="mb-3">
 
-                            <label class="form-label">Role</label>
+                            <asp:Label runat="server" AssociatedControlID="txtRole" CssClass="form-label">Role</asp:Label>
 
                             <asp:TextBox
                                 ID="txtRole"
@@ -128,7 +128,7 @@
 
                         <div class="mb-3">
 
-                            <label class="form-label">Current Password</label>
+                            <asp:Label runat="server" AssociatedControlID="txtCurrentPassword" CssClass="form-label">Current Password</asp:Label>
 
                             <asp:TextBox
                                 ID="txtCurrentPassword"
@@ -142,7 +142,7 @@
 
                         <div class="mb-3">
 
-                            <label class="form-label">New Password</label>
+                            <asp:Label runat="server" AssociatedControlID="txtNewPassword" CssClass="form-label">New Password</asp:Label>
 
                             <asp:TextBox
                                 ID="txtNewPassword"
@@ -156,7 +156,7 @@
 
                         <div class="mb-3">
 
-                            <label class="form-label">Confirm Password</label>
+                            <asp:Label runat="server" AssociatedControlID="txtConfirmPassword" CssClass="form-label">Confirm Password</asp:Label>
 
                             <asp:TextBox
                                 ID="txtConfirmPassword"

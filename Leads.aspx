@@ -30,23 +30,23 @@
       <asp:Panel ID="pnlForm" runat="server" DefaultButton="btnSave">
         <div class="row g-3">
         <div class="col-md-6">
-          <label class="form-label">Lead Name <span class="text-danger">*</span></label>
+          <asp:Label runat="server" AssociatedControlID="txtLeadName" CssClass="form-label">Lead Name <span class="text-danger">*</span></asp:Label>
           <asp:TextBox ID="txtLeadName" runat="server" CssClass="form-control" placeholder="e.g. Karan Mehta" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">Company</label>
+          <asp:Label runat="server" AssociatedControlID="txtCompany" CssClass="form-label">Company</asp:Label>
           <asp:TextBox ID="txtCompany" runat="server" CssClass="form-control" placeholder="e.g. Mehta Industries" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">Email</label>
+          <asp:Label runat="server" AssociatedControlID="txtEmail" CssClass="form-label">Email</asp:Label>
           <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" TextMode="Email" placeholder="name@company.com" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">Phone</label>
+          <asp:Label runat="server" AssociatedControlID="txtPhone" CssClass="form-label">Phone</asp:Label>
           <asp:TextBox ID="txtPhone" runat="server" CssClass="form-control" placeholder="+91 98765 43210" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">Lead Source</label>
+          <asp:Label runat="server" AssociatedControlID="ddlSource" CssClass="form-label">Lead Source</asp:Label>
           <asp:DropDownList ID="ddlSource" runat="server" CssClass="form-select">
             <asp:ListItem Value="Website">Website</asp:ListItem>
             <asp:ListItem Value="Referral">Referral</asp:ListItem>
@@ -57,7 +57,7 @@
           </asp:DropDownList>
         </div>
         <div class="col-md-6">
-          <label class="form-label">Status</label>
+          <asp:Label runat="server" AssociatedControlID="ddlStatus" CssClass="form-label">Status</asp:Label>
           <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-select">
             <asp:ListItem Value="New">New</asp:ListItem>
             <asp:ListItem Value="Contacted">Contacted</asp:ListItem>
@@ -68,11 +68,11 @@
           </asp:DropDownList>
         </div>
         <div class="col-md-6">
-          <label class="form-label">Expected Value (Rs.)</label>
+          <asp:Label runat="server" AssociatedControlID="txtValue" CssClass="form-label">Expected Value (Rs.)</asp:Label>
           <asp:TextBox ID="txtValue" runat="server" CssClass="form-control" TextMode="Number" step="any" min="0" placeholder="0" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">Assigned To</label>
+          <asp:Label runat="server" AssociatedControlID="ddlAssignedTo" CssClass="form-label">Assigned To</asp:Label>
           <asp:DropDownList ID="ddlAssignedTo" runat="server" CssClass="form-select"></asp:DropDownList>
         </div>
         </div>

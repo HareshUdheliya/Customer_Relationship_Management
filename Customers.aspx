@@ -30,27 +30,27 @@
       <asp:Panel ID="pnlForm" runat="server" DefaultButton="btnSave">
         <div class="row g-3">
         <div class="col-md-6">
-          <label class="form-label">Full Name <span class="text-danger">*</span></label>
+          <asp:Label runat="server" AssociatedControlID="txtFullName" CssClass="form-label">Full Name <span class="text-danger">*</span></asp:Label>
           <asp:TextBox ID="txtFullName" runat="server" CssClass="form-control" placeholder="e.g. Ritika Shah" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">Company</label>
+          <asp:Label runat="server" AssociatedControlID="txtCompany" CssClass="form-label">Company</asp:Label>
           <asp:TextBox ID="txtCompany" runat="server" CssClass="form-control" placeholder="e.g. Nova Traders" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">Email</label>
+          <asp:Label runat="server" AssociatedControlID="txtEmail" CssClass="form-label">Email</asp:Label>
           <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" TextMode="Email" placeholder="name@company.com" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">Phone</label>
+          <asp:Label runat="server" AssociatedControlID="txtPhone" CssClass="form-label">Phone</asp:Label>
           <asp:TextBox ID="txtPhone" runat="server" CssClass="form-control" placeholder="+91 98765 43210" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">City</label>
+          <asp:Label runat="server" AssociatedControlID="txtCity" CssClass="form-label">City</asp:Label>
           <asp:TextBox ID="txtCity" runat="server" CssClass="form-control" placeholder="e.g. Ahmedabad" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">Status</label>
+          <asp:Label runat="server" AssociatedControlID="ddlStatus" CssClass="form-label">Status</asp:Label>
           <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-select">
             <asp:ListItem Value="Active">Active</asp:ListItem>
             <asp:ListItem Value="Inactive">Inactive</asp:ListItem>
@@ -58,7 +58,7 @@
           </asp:DropDownList>
         </div>
         <div class="col-md-6">
-          <label class="form-label">Assigned To</label>
+          <asp:Label runat="server" AssociatedControlID="ddlAssignedTo" CssClass="form-label">Assigned To</asp:Label>
           <asp:DropDownList ID="ddlAssignedTo" runat="server" CssClass="form-select"></asp:DropDownList>
         </div>
         </div>
@@ -99,7 +99,7 @@
         <asp:BoundField DataField="AssignedName" HeaderText="Owner" />
         <asp:TemplateField HeaderText="Actions">
           <ItemTemplate>
-            <a href='CustomerDetails.aspx?id=<%# Eval("Id") %>' class="crm-act crm-act-view" title="View Customer 360"><i class="bx bx-show"></i></a>
+            <asp:HyperLink runat="server" NavigateUrl='<%# "~/CustomerDetails.aspx?id=" + Eval("Id") %>' CssClass="crm-act crm-act-view" ToolTip="View Customer 360"><i class="bx bx-show"></i></asp:HyperLink>
             <asp:LinkButton runat="server" CommandName="cmd_edt" CommandArgument='<%# Eval("Id") %>' CssClass="crm-act crm-act-edit" ToolTip="Edit"><i class="bx bx-edit-alt"></i></asp:LinkButton>
             <asp:LinkButton runat="server" CommandName="cmd_dlt" CommandArgument='<%# Eval("Id") %>' CssClass="crm-act crm-act-del" ToolTip="Delete" OnClientClick="return confirm('Are you sure you want to delete this record?');"><i class="bx bx-trash"></i></asp:LinkButton>
           </ItemTemplate>

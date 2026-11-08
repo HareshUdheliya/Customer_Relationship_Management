@@ -32,15 +32,15 @@
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label">Customer <span class="text-danger">*</span></label>
+                    <asp:Label runat="server" AssociatedControlID="ddlCustomerId" CssClass="form-label">Customer <span class="text-danger">*</span></asp:Label>
                     <asp:DropDownList ID="ddlCustomerId" runat="server" CssClass="form-select"></asp:DropDownList>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Document Name <span class="text-danger">*</span></label>
+                    <asp:Label runat="server" AssociatedControlID="txtDocName" CssClass="form-label">Document Name <span class="text-danger">*</span></asp:Label>
                     <asp:TextBox ID="txtDocName" runat="server" CssClass="form-control" placeholder="e.g. Contract - Nova Traders" />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Document Type</label>
+                    <asp:Label runat="server" AssociatedControlID="ddlDocType" CssClass="form-label">Document Type</asp:Label>
                     <asp:DropDownList ID="ddlDocType" runat="server" CssClass="form-select">
                         <asp:ListItem Value="Contract">Contract</asp:ListItem>
                         <asp:ListItem Value="Proposal">Proposal</asp:ListItem>
@@ -49,7 +49,7 @@
                     </asp:DropDownList>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">File <span class="text-danger">*</span></label>
+                    <asp:Label runat="server" AssociatedControlID="fuFile" CssClass="form-label">File <span class="text-danger">*</span></asp:Label>
                     <asp:FileUpload ID="fuFile" runat="server" CssClass="form-control" />
                     <small class="text-muted">Allowed: pdf, doc, docx, xls, xlsx, ppt, pptx, txt, csv, png, jpg (max 10 MB). When editing, leave empty to keep the old file.</small>
                 </div>
@@ -85,7 +85,7 @@
                     <asp:BoundField DataField="UploadedDate" HeaderText="Uploaded On" DataFormatString="{0:dd MMM yyyy}" HtmlEncode="false" />
                     <asp:TemplateField HeaderText="Actions">
                         <itemtemplate>
-                            <a href='<%# "Uploads/" + Eval("FilePath") %>' target="_blank" download class="crm-act crm-act-ok" title="Download"><i class="bx bx-download"></i></a>
+                            <asp:HyperLink runat="server" NavigateUrl='<%# "~/Uploads/" + Eval("FilePath") %>' Target="_blank" download="" CssClass="crm-act crm-act-ok" ToolTip="Download"><i class="bx bx-download"></i></asp:HyperLink>
                             <asp:LinkButton runat="server" CommandName="cmd_edt" CommandArgument='<%# Eval("Id") %>' CssClass="crm-act crm-act-edit" ToolTip="Edit"><i class="bx bx-edit-alt"></i></asp:LinkButton>
                             <asp:LinkButton runat="server" CommandName="cmd_dlt" CommandArgument='<%# Eval("Id") %>' CssClass="crm-act crm-act-del" ToolTip="Delete" OnClientClick="return confirm('Delete this document?');"><i class="bx bx-trash"></i></asp:LinkButton>
                         </itemtemplate>

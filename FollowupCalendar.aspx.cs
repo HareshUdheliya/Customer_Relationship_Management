@@ -3,6 +3,8 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Globalization;
+using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace CRM_PROJECT
 {
@@ -94,77 +96,110 @@ namespace CRM_PROJECT
                 + "where f.FollowupDate >= '" + sqlDate(first) + "' and f.FollowupDate < '" + sqlDate(next) + "'"
                 + scope() + " order by f.Id");
 
-            // html of every day (index 1 to 31) and how many items each day has
-            string[] dayHtml = new string[32];
-            int[] dayCount = new int[32];
+            // follow-ups of every day (index 1 to 31)
+            System.Collections.Generic.List<DataRow>[] dayRows = new System.Collections.Generic.List<DataRow>[32];
+            for (int i = 0; i < 32; i++) dayRows[i] = new System.Collections.Generic.List<DataRow>();
 
             foreach (DataRow r in d.Tables[0].Rows)
+                dayRows[Convert.ToDateTime(r["FollowupDate"]).Day].Add(r);
+
+            Table tbl = new Table();
+            tbl.CssClass = "cal-table";
+
+            // header row : Sun ... Sat  (rendered inside <thead>)
+            TableHeaderRow head = new TableHeaderRow();
+            head.TableSection = TableRowSection.TableHeader;
+            foreach (string dn in new string[] { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" })
             {
-                DateTime date = Convert.ToDateTime(r["FollowupDate"]);
-                int day = date.Day;
-                dayCount[day]++;
-
-                // show only 3 items per day, the rest as "+ more"
-                if (dayCount[day] <= 3)
-                {
-                    string status = r["Status"].ToString();
-                    string name = r["FullName"].ToString();
-                    if (name == "") name = "Customer";
-
-                    dayHtml[day] += "<a class='cal-chip cal-" + status + "' href='CustomerDetails.aspx?id=" + r["CustomerId"] + "' title='"
-                        + Server.HtmlEncode(r["Mode"] + " - " + name + " (" + status + ")") + "'>"
-                        + "<i class='bx " + modeIcon(r["Mode"].ToString()) + "'></i> " + Server.HtmlEncode(name) + "</a>";
-                }
+                TableHeaderCell th = new TableHeaderCell();
+                th.Text = dn;
+                head.Cells.Add(th);
             }
+            tbl.Rows.Add(head);
 
-            string html = "<table class='cal-table'><thead><tr>"
-                + "<th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>"
-                + "</tr></thead><tbody><tr>";
+            TableRow row = new TableRow();
+            row.TableSection = TableRowSection.TableBody;
+            tbl.Rows.Add(row);
 
             int cell = 0;
 
             // empty boxes before day 1
             for (int i = 0; i < startColumn; i++)
             {
-                html += "<td class='cal-empty'></td>";
+                TableCell empty = new TableCell();
+                empty.CssClass = "cal-empty";
+                row.Cells.Add(empty);
                 cell++;
             }
 
             for (int day = 1; day <= daysInMonth; day++)
             {
                 if (cell % 7 == 0 && cell > 0)
-                    html += "</tr><tr>";
+                {
+                    row = new TableRow();
+                    row.TableSection = TableRowSection.TableBody;
+                    tbl.Rows.Add(row);
+                }
 
-                string cls = "cal-cell";
+                TableCell td = new TableCell();
+                td.CssClass = "cal-cell";
                 if (first.AddDays(day - 1).Date == DateTime.Today)
-                    cls += " cal-today";
+                    td.CssClass += " cal-today";
 
-                string more = "";
-                if (dayCount[day] > 3)
-                    more = "<div class='cal-more'>+ " + (dayCount[day] - 3) + " more</div>";
+                Panel num = new Panel();
+                num.CssClass = "cal-num";
+                num.Controls.Add(new LiteralControl(day.ToString()));
+                td.Controls.Add(num);
 
-                html += "<td class='" + cls + "'><div class='cal-num'>" + day + "</div>" + dayHtml[day] + more + "</td>";
+                // show only 3 items per day, the rest as "+ more"
+                for (int k = 0; k < dayRows[day].Count && k < 3; k++)
+                {
+                    DataRow r = dayRows[day][k];
+                    string status = r["Status"].ToString();
+                    string name = r["FullName"].ToString();
+                    if (name == "") name = "Customer";
+
+                    HyperLink chip = new HyperLink();
+                    chip.CssClass = "cal-chip cal-" + status;
+                    chip.NavigateUrl = "~/CustomerDetails.aspx?id=" + r["CustomerId"];
+                    chip.ToolTip = r["Mode"] + " - " + name + " (" + status + ")";
+                    chip.Controls.Add(new LiteralControl("<i class='bx " + modeIcon(r["Mode"].ToString()) + "'></i> " + Server.HtmlEncode(name)));
+                    td.Controls.Add(chip);
+                }
+
+                if (dayRows[day].Count > 3)
+                {
+                    Panel more = new Panel();
+                    more.CssClass = "cal-more";
+                    more.Controls.Add(new LiteralControl("+ " + (dayRows[day].Count - 3) + " more"));
+                    td.Controls.Add(more);
+                }
+
+                row.Cells.Add(td);
                 cell++;
             }
 
             // empty boxes after the last day
             while (cell % 7 != 0)
             {
-                html += "<td class='cal-empty'></td>";
+                TableCell empty = new TableCell();
+                empty.CssClass = "cal-empty";
+                row.Cells.Add(empty);
                 cell++;
             }
 
-            html += "</tr></tbody></table>";
-            litCalendar.Text = html;
+            phCalendar.Controls.Clear();
+            phCalendar.Controls.Add(tbl);
         }
 
         // small list used by "Today" and "Overdue" boxes
-        string makeList(DataTable dt, bool showDate, string emptyText)
+        void bindList(Repeater rpt, Panel emptyPanel, DataTable dt, bool showDate)
         {
-            if (dt.Rows.Count == 0)
-                return "<div class='text-muted small'>" + emptyText + "</div>";
-
-            string html = "<ul class='crm-feed'>";
+            DataTable list = new DataTable();
+            list.Columns.Add("CustomerId");
+            list.Columns.Add("FullName");
+            list.Columns.Add("Icon");
+            list.Columns.Add("Sub");
 
             foreach (DataRow r in dt.Rows)
             {
@@ -174,13 +209,13 @@ namespace CRM_PROJECT
                     int late = (DateTime.Today - Convert.ToDateTime(r["FollowupDate"]).Date).Days;
                     sub += " - " + late + " day(s) late";
                 }
-
-                html += "<li><div class='dot'><i class='bx " + modeIcon(r["Mode"].ToString()) + "'></i></div><div>"
-                    + "<a href='CustomerDetails.aspx?id=" + r["CustomerId"] + "'>" + Server.HtmlEncode(r["FullName"].ToString()) + "</a>"
-                    + "<div><small>" + Server.HtmlEncode(sub) + "</small></div></div></li>";
+                list.Rows.Add(r["CustomerId"].ToString(), r["FullName"].ToString(), modeIcon(r["Mode"].ToString()), sub);
             }
 
-            return html + "</ul>";
+            rpt.DataSource = list;
+            rpt.DataBind();
+            rpt.Visible = list.Rows.Count > 0;
+            emptyPanel.Visible = list.Rows.Count == 0;
         }
 
         void drawToday()
@@ -189,7 +224,7 @@ namespace CRM_PROJECT
                 + "from Followups f inner join Customers c on f.CustomerId = c.Id "
                 + "where f.Status = 'Pending' and f.FollowupDate = cast(GETDATE() as date)" + scope());
 
-            litToday.Text = makeList(d.Tables[0], false, "Nothing planned for today.");
+            bindList(rptToday, pnlTodayEmpty, d.Tables[0], false);
         }
 
         void drawOverdue()
@@ -199,7 +234,7 @@ namespace CRM_PROJECT
                 + "where f.Status = 'Pending' and f.FollowupDate < cast(GETDATE() as date)" + scope()
                 + " order by f.FollowupDate");
 
-            litOverdue.Text = makeList(d.Tables[0], true, "No overdue follow-ups. Great!");
+            bindList(rptOverdue, pnlOverdueEmpty, d.Tables[0], true);
         }
 
         // ---------------------------------------------------------------
