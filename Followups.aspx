@@ -1,4 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="Followups.aspx.cs" Inherits="CRM_PROJECT.Followups" %>
+﻿
+<%@ Page Title="" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="Followups.aspx.cs" Inherits="CRM_PROJECT.Followups" %>
 
 <asp:Content ID="HeadContent" ContentPlaceHolderID="HeadContent" runat="server">
   <title>Follow-Ups | CRM System</title>
@@ -70,11 +71,21 @@
   <div class="card crm-panel">
     <div class="card-header crm-panel-head d-flex flex-wrap justify-content-between align-items-center gap-2">
       <h5 class="mb-0"><i class="bx bx-list-ul me-2"></i>All Follow-Ups</h5>
-      <asp:Panel ID="pnlSearch" runat="server" DefaultButton="btnSearch" CssClass="crm-search-box">
-        <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" placeholder="Search..." />
-        <asp:LinkButton ID="btnSearch" runat="server" CssClass="btn btn-primary" OnClick="btnSearch_Click"><i class="bx bx-search"></i></asp:LinkButton>
-        <asp:LinkButton ID="btnReset" runat="server" CssClass="btn btn-label-secondary" OnClick="btnReset_Click"><i class="bx bx-refresh"></i></asp:LinkButton>
-      </asp:Panel>
+
+      <div class="d-flex gap-2 flex-wrap">
+        <asp:Panel ID="pnlSearch" runat="server" DefaultButton="btnSearch" CssClass="crm-search-box">
+          <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" placeholder="Search..." />
+          <asp:LinkButton ID="btnSearch" runat="server" CssClass="btn btn-primary" OnClick="btnSearch_Click"><i class="bx bx-search"></i></asp:LinkButton>
+          <asp:LinkButton ID="btnReset" runat="server" CssClass="btn btn-label-secondary" OnClick="btnReset_Click"><i class="bx bx-refresh"></i></asp:LinkButton>
+        </asp:Panel>
+
+        <asp:LinkButton ID="btnGenerateReport" runat="server"
+            CssClass="btn btn-success px-3"
+            OnClick="btnGenerateReport_Click"
+            CausesValidation="false">
+            <i class="bx bx-file me-1"></i>Generate Report
+        </asp:LinkButton>
+      </div>
     </div>
     <div class="table-responsive">
       <asp:GridView ID="gv" runat="server" AutoGenerateColumns="False" DataKeyNames="Id"

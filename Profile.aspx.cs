@@ -176,7 +176,7 @@ namespace CRM_PROJECT
             {
                 oldPassword = ds.Tables[0].Rows[0]["Password"].ToString();
 
-                if (oldPassword != Helper.Hash(currentPassword))   // compare hash
+                if (oldPassword != Helper.Hash(currentPassword))   
                 {
                     litPasswordMsg.Text =
                         "<div class=\"alert alert-danger\">Current password is incorrect.</div>";

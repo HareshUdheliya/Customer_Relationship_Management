@@ -33,7 +33,7 @@ namespace CRM_PROJECT
             string fullName = fix(txtFullName.Text);
             string email = fix(txtEmail.Text);
             string phone = fix(txtPhone.Text);
-            string password = Helper.Hash(txtPassword.Text);   // store hash, not the real password
+            string password = Helper.Hash(txtPassword.Text);  
 
             if (fullName == "" || email == "" || txtPassword.Text == "")
             {
@@ -64,7 +64,6 @@ namespace CRM_PROJECT
                 con = new SqlConnection(conStr);
                 con.Open();
 
-                // check email already used
                 cmd = new SqlCommand("select count(*) from Users where Email = '" + email + "'", con);
                 int found = Convert.ToInt32(cmd.ExecuteScalar());
 

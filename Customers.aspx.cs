@@ -3,6 +3,10 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Web.UI.WebControls;
+using CrystalDecisions.CrystalReports.Engine;
+using CrystalDecisions.Shared;
+using CrystalDecisions.Web.Design;
+
 
 namespace CRM_PROJECT
 {
@@ -14,6 +18,8 @@ namespace CRM_PROJECT
         DataSet ds;
 
         string conStr = ConfigurationManager.ConnectionStrings["dbConStr"].ConnectionString;
+        private CrystalDecisions.CrystalReports.Engine.ReportDocument cr = new CustomersReport();
+
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -27,7 +33,6 @@ namespace CRM_PROJECT
             {
                 fillDropdowns();
 
-                // normal user: record always belongs to himself
                 if (!isAdmin())
                 {
                     setDropdown(ddlAssignedTo, Session["UserId"].ToString());
@@ -37,12 +42,13 @@ namespace CRM_PROJECT
                 fillGrid();
             }
         }
+        void getcon()
+        {
+            con = new SqlConnection(conStr);
+            con.Open();
+        }
 
-        // ---------------------------------------------------------------
-        // Small helper methods
-        // ---------------------------------------------------------------
-
-        // makes text safe for a simple query (handles single quote like O'Brien)
+       
         string fix(string s)
         {
             return s.Trim().Replace("'", "''");
@@ -54,7 +60,6 @@ namespace CRM_PROJECT
             return Session["Role"].ToString().ToLower() == "admin";
         }
 
-        // runs insert / update / delete query
         void runQuery(string query)
         {
             con = new SqlConnection(conStr);
@@ -64,7 +69,7 @@ namespace CRM_PROJECT
             con.Close();
         }
 
-        // returns single number from a query like select count(*)
+        
         int getCount(string query)
         {
             con = new SqlConnection(conStr);
@@ -88,7 +93,7 @@ namespace CRM_PROJECT
             runQuery("insert into ActivityLog (UserName, Action) values ('" + fix(user) + "', '" + fix(text) + "')");
         }
 
-        // normal user can open only his own records
+        
         bool canAccess(int id)
         {
             if (isAdmin()) return true;
@@ -97,7 +102,7 @@ namespace CRM_PROJECT
             return n > 0;
         }
 
-        // admin can choose the owner, normal user is always the owner
+       
         string ownerId(DropDownList ddl)
         {
             if (isAdmin()) return ddl.SelectedValue;
@@ -111,9 +116,7 @@ namespace CRM_PROJECT
             if (item != null) item.Selected = true;
         }
 
-        // ---------------------------------------------------------------
-        // Fill dropdowns / grid / form
-        // ---------------------------------------------------------------
+       
 
         void fillDropdowns()
         {
@@ -206,9 +209,7 @@ namespace CRM_PROJECT
             }
         }
 
-        // ---------------------------------------------------------------
-        // Validation + Insert + Update + Delete
-        // ---------------------------------------------------------------
+        
 
         bool validateForm()
         {
@@ -255,7 +256,7 @@ namespace CRM_PROJECT
 
         void deleteData(int id)
         {
-            // remove everything that belongs to this customer first
+            
             runQuery("delete from Followups where CustomerId = " + id);
             runQuery("delete from Notes where CustomerId = " + id);
             runQuery("delete from Documents where CustomerId = " + id);
@@ -269,9 +270,7 @@ namespace CRM_PROJECT
             showMsg("Customer deleted successfully.", "success");
         }
 
-        // ---------------------------------------------------------------
-        // Button events
-        // ---------------------------------------------------------------
+        
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
@@ -346,6 +345,32 @@ namespace CRM_PROJECT
             {
                 showMsg("Error: " + Server.HtmlEncode(ex.Message), "danger");
             }
+        }
+
+        protected void btnGenerateReport_Click(object sender, EventArgs e)
+        {
+            getcon();
+
+            da = new SqlDataAdapter("select * from Customers", con);
+            ds = new DataSet();
+
+            da.Fill(ds);
+
+            string s = Server.MapPath("~/Customers_Report.xml");
+
+            ds.WriteXmlSchema(s);
+
+
+
+            string path = Server.MapPath("~/CustomersReport.rpt");
+            cr.Load(path);
+            cr.SetDataSource(ds.Tables[0]);
+            cr.Refresh();
+            CrystalReportViewer1.ReportSource = cr;
+            cr.ExportToHttpResponse(ExportFormatType.PortableDocFormat,
+            Response, true, "Customers_Report");
+
+            con.Close();
         }
     }
 }

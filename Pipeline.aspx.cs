@@ -14,7 +14,6 @@ namespace CRM_PROJECT
 
         string conStr = ConfigurationManager.ConnectionStrings["dbConStr"].ConnectionString;
 
-        // the stages in order (left to right on the board)
         string[] stages = { "New", "Contacted", "Qualified", "Proposal", "Won", "Lost" };
         string[] icons = { "bx-star", "bx-phone-call", "bx-check-shield", "bx-file", "bx-trophy", "bx-x-circle" };
         string[] colors = { "#696cff", "#ff9f43", "#00bad1", "#9b59b6", "#28c76f", "#ea5455" };
@@ -27,7 +26,6 @@ namespace CRM_PROJECT
                 return;
             }
 
-            // the arrows on the cards are links like  Pipeline.aspx?move=5&to=Qualified
             if (Request.QueryString["move"] != null)
             {
                 doMove();
@@ -40,7 +38,6 @@ namespace CRM_PROJECT
                 return;
             }
 
-            // message saved by doMove / doConvert before the redirect
             if (Session["PipeMsg"] != null)
             {
                 litMsg.Text = Session["PipeMsg"].ToString();
@@ -50,9 +47,6 @@ namespace CRM_PROJECT
             loadBoard();
         }
 
-        // ---------------------------------------------------------------
-        // helper methods
-        // ---------------------------------------------------------------
 
         string fix(string s)
         {
@@ -91,7 +85,6 @@ namespace CRM_PROJECT
             runQuery("insert into ActivityLog (UserName, Action) values ('" + fix(user) + "', '" + fix(text) + "')");
         }
 
-        // is this lead allowed for the logged in user?
         bool canAccess(int id)
         {
             if (isAdmin()) return true;
@@ -104,13 +97,9 @@ namespace CRM_PROJECT
             Session["PipeMsg"] = "<div class='alert alert-" + type + " alert-dismissible' role='alert'>" + msg
                 + "<button type='button' class='btn-close' data-bs-dismiss='alert'></button></div>";
 
-            // redirect to the clean address so refresh (F5) does not repeat the action
             Response.Redirect("Pipeline.aspx");
         }
 
-        // ---------------------------------------------------------------
-        // move lead to another stage
-        // ---------------------------------------------------------------
 
         void doMove()
         {
@@ -123,7 +112,6 @@ namespace CRM_PROJECT
                 return;
             }
 
-            // only allow real stage names (this also keeps the query safe)
             if (Array.IndexOf(stages, to) < 0)
             {
                 goBack("Invalid stage.", "danger");
@@ -141,9 +129,6 @@ namespace CRM_PROJECT
             goBack("Lead moved to <strong>" + to + "</strong>.", "success");
         }
 
-        // ---------------------------------------------------------------
-        // convert a won lead into a customer
-        // ---------------------------------------------------------------
 
         void doConvert()
         {
@@ -161,7 +146,6 @@ namespace CRM_PROJECT
                 return;
             }
 
-            // do not create the same customer twice
             int exists = getCount("select count(*) from Customers c, Leads l where l.Id = " + id
                 + " and c.FullName = l.LeadName and isnull(c.Company, '') = isnull(l.Company, '')");
 
@@ -178,9 +162,6 @@ namespace CRM_PROJECT
             goBack("Lead converted to customer. See it in the Customers page.", "success");
         }
 
-        // ---------------------------------------------------------------
-        // build the board
-        // ---------------------------------------------------------------
 
         void loadBoard()
         {
@@ -199,7 +180,6 @@ namespace CRM_PROJECT
             DataTable dt = ds.Tables[0];
             decimal openValue = 0;
 
-            // one row per stage = one column of the board
             DataTable board = new DataTable();
             board.Columns.Add("Stage");
             board.Columns.Add("Icon");
@@ -215,14 +195,12 @@ namespace CRM_PROJECT
                 foreach (DataRow r in rows)
                     sum += Convert.ToDecimal(r["Value"]);
 
-                // value of leads that are still open (not Won / Lost)
                 if (stages[i] != "Won" && stages[i] != "Lost")
                     openValue += sum;
 
                 board.Rows.Add(stages[i], icons[i], colors[i], rows.Length, sum.ToString("N0"));
             }
 
-            // extra display columns used by the card template
             dt.Columns.Add("Color");
             dt.Columns.Add("ValueText");
             dt.Columns.Add("OwnerText");
@@ -244,14 +222,13 @@ namespace CRM_PROJECT
 
         DataTable boardData;
 
-        // fills the lead cards of one stage column
         protected void rptBoard_ItemDataBound(object sender, System.Web.UI.WebControls.RepeaterItemEventArgs e)
         {
             if (e.Item.ItemType != System.Web.UI.WebControls.ListItemType.Item &&
                 e.Item.ItemType != System.Web.UI.WebControls.ListItemType.AlternatingItem)
                 return;
 
-            int index = e.Item.ItemIndex;   // position of this stage in the stages array
+            int index = e.Item.ItemIndex;  
 
             DataView dv = new DataView(boardData, "Status = '" + stages[index] + "'", "", DataViewRowState.CurrentRows);
 
@@ -270,7 +247,6 @@ namespace CRM_PROJECT
                 card.FindControl("phCompany").Visible = row["Company"].ToString() != "";
                 card.FindControl("phSource").Visible = row["Source"].ToString() != "";
 
-                // action row : previous stage, next stage, won, lost, convert, re-open
                 System.Web.UI.WebControls.HyperLink prev = (System.Web.UI.WebControls.HyperLink)card.FindControl("hlPrev");
                 System.Web.UI.WebControls.HyperLink next = (System.Web.UI.WebControls.HyperLink)card.FindControl("hlNext");
                 System.Web.UI.WebControls.HyperLink won = (System.Web.UI.WebControls.HyperLink)card.FindControl("hlWon");

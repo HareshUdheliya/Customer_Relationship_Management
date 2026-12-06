@@ -35,11 +35,6 @@ namespace CRM_PROJECT
             }
         }
 
-        // ---------------------------------------------------------------
-        // Small helper methods
-        // ---------------------------------------------------------------
-
-        // makes text safe for a simple query (handles single quote like O'Brien)
         string fix(string s)
         {
             return s.Trim().Replace("'", "''");
@@ -51,7 +46,6 @@ namespace CRM_PROJECT
             return Session["Role"].ToString().ToLower() == "admin";
         }
 
-        // runs insert / update / delete query
         void runQuery(string query)
         {
             con = new SqlConnection(conStr);
@@ -61,7 +55,6 @@ namespace CRM_PROJECT
             con.Close();
         }
 
-        // returns single number from a query like select count(*)
         int getCount(string query)
         {
             con = new SqlConnection(conStr);
@@ -92,9 +85,6 @@ namespace CRM_PROJECT
             if (item != null) item.Selected = true;
         }
 
-        // ---------------------------------------------------------------
-        // Fill dropdowns / grid / form
-        // ---------------------------------------------------------------
 
         void fieldClear()
         {
@@ -156,9 +146,6 @@ namespace CRM_PROJECT
             }
         }
 
-        // ---------------------------------------------------------------
-        // Validation + Insert + Update + Delete
-        // ---------------------------------------------------------------
 
         bool validateForm()
         {
@@ -243,9 +230,6 @@ namespace CRM_PROJECT
             showMsg("User deleted successfully.", "success");
         }
 
-        // ---------------------------------------------------------------
-        // Button events
-        // ---------------------------------------------------------------
 
         protected void btnSave_Click(object sender, EventArgs e)
         {

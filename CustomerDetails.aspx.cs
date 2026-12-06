@@ -15,7 +15,7 @@ namespace CRM_PROJECT
 
         string conStr = ConfigurationManager.ConnectionStrings["dbConStr"].ConnectionString;
 
-        int custId;   // id of the customer shown on this page (comes from the address bar ?id=5)
+        int custId;  
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -25,14 +25,14 @@ namespace CRM_PROJECT
                 return;
             }
 
-            // read ?id= from the address bar, if wrong go back to customers list
+          
             if (!int.TryParse(Request.QueryString["id"], out custId))
             {
                 Response.Redirect("Customers.aspx");
                 return;
             }
 
-            // normal user can open only his own customer
+            
             if (!isAdmin())
             {
                 string uid = Session["UserId"].ToString();
@@ -55,9 +55,7 @@ namespace CRM_PROJECT
             }
         }
 
-        // ---------------------------------------------------------------
-        // helper methods
-        // ---------------------------------------------------------------
+       
 
         string fix(string s)
         {
@@ -111,7 +109,7 @@ namespace CRM_PROJECT
             runQuery("insert into ActivityLog (UserName, Action) values ('" + fix(user) + "', '" + fix(text) + "')");
         }
 
-        // one line of the details box
+      
         string infoRow(string icon, string label, string value)
         {
             if (value.Trim() == "") value = "-";
@@ -119,9 +117,7 @@ namespace CRM_PROJECT
                 + Server.HtmlEncode(value) + "</div></div></div>";
         }
 
-        // ---------------------------------------------------------------
-        // load data
-        // ---------------------------------------------------------------
+        
 
         bool loadCustomer()
         {
@@ -167,9 +163,6 @@ namespace CRM_PROJECT
             litDocs.Text = getCount("select count(*) from Documents where CustomerId = " + custId).ToString();
         }
 
-        // ---------------------------------------------------------------
-        // button events
-        // ---------------------------------------------------------------
 
         protected void btnAddFollowup_Click(object sender, EventArgs e)
         {
@@ -232,7 +225,7 @@ namespace CRM_PROJECT
             {
                 int id = Convert.ToInt32(e.CommandArgument);
 
-                // "and CustomerId = custId" makes sure only this customer's record can be changed
+               
                 if (e.CommandName == "f_done")
                 {
                     runQuery("update Followups set Status = 'Done' where Id = " + id + " and CustomerId = " + custId);

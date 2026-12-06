@@ -1,5 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="Documents.aspx.cs" Inherits="CRM_PROJECT.Documents" %>
 
+<%@ Register Assembly="CrystalDecisions.Web, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" Namespace="CrystalDecisions.Web" TagPrefix="CR" %>
+
 <asp:Content ID="HeadContent" ContentPlaceHolderID="HeadContent" runat="server">
     <title>Documents | CRM System</title>
 </asp:Content>
@@ -22,6 +24,7 @@
     </div>
 
     <asp:Literal ID="litMsg" runat="server" />
+    <asp:Label ID="lblMessage" runat="server"></asp:Label>
 
     <div class="card crm-panel mb-4">
         <div class="card-header crm-panel-head">
@@ -64,33 +67,49 @@
     <div class="card crm-panel">
         <div class="card-header crm-panel-head d-flex flex-wrap justify-content-between align-items-center gap-2">
             <h5 class="mb-0"><i class="bx bx-list-ul me-2"></i>All Documents</h5>
-            <asp:Panel ID="pnlSearch" runat="server" DefaultButton="btnSearch" CssClass="crm-search-box">
-                <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" placeholder="Search..." />
-                <asp:LinkButton ID="btnSearch" runat="server" CssClass="btn btn-primary" OnClick="btnSearch_Click"><i class="bx bx-search"></i></asp:LinkButton>
-                <asp:LinkButton ID="btnReset" runat="server" CssClass="btn btn-label-secondary" OnClick="btnReset_Click"><i class="bx bx-refresh"></i></asp:LinkButton>
-            </asp:Panel>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <asp:Panel ID="pnlSearch" runat="server" DefaultButton="btnSearch" CssClass="crm-search-box">
+                    <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" placeholder="Search..." />
+                    <asp:LinkButton ID="btnSearch" runat="server" CssClass="btn btn-primary" OnClick="btnSearch_Click"><i class="bx bx-search"></i></asp:LinkButton>
+                    <asp:LinkButton ID="btnReset" runat="server" CssClass="btn btn-label-secondary" OnClick="btnReset_Click"><i class="bx bx-refresh"></i></asp:LinkButton>
+                </asp:Panel>
+
+                <asp:Button
+                    ID="btnGenerateReport"
+                    runat="server"
+                    Text="Generate Report"
+                    CssClass="btn btn-success px-3"
+                    OnClick="btnGenerateReport_Click"
+                    CausesValidation="false"
+                    UseSubmitBehavior="true" />
+
+            </div>
         </div>
+
+        <CR:CrystalReportViewer ID="CrystalReportViewer1" runat="server" AutoDataBind="true" />
         <div class="table-responsive">
             <asp:GridView ID="gv" runat="server" AutoGenerateColumns="False" DataKeyNames="Id"
                 CssClass="table crm-table align-middle mb-0" GridLines="None" BorderWidth="0"
                 EmptyDataText="No documents uploaded yet." OnRowCommand="gv_RowCommand">
-                <columns>
+                <Columns>
                     <asp:BoundField DataField="Id" HeaderText="#" />
                     <asp:BoundField DataField="DocName" HeaderText="Name" />
                     <asp:BoundField DataField="CustomerName" HeaderText="Customer" />
                     <asp:TemplateField HeaderText="Type">
-                        <itemtemplate><span class='badge st-<%# Eval("DocType") %>'><%# Eval("DocType") %></span></itemtemplate></asp:TemplateField>
+                        <ItemTemplate><span class='badge st-<%# Eval("DocType") %>'><%# Eval("DocType") %></span></ItemTemplate>
+                    </asp:TemplateField>
                     <asp:BoundField DataField="FileSizeText" HeaderText="Size" />
                     <asp:BoundField DataField="UploadedBy" HeaderText="Uploaded By" />
                     <asp:BoundField DataField="UploadedDate" HeaderText="Uploaded On" DataFormatString="{0:dd MMM yyyy}" HtmlEncode="false" />
                     <asp:TemplateField HeaderText="Actions">
-                        <itemtemplate>
+                        <ItemTemplate>
                             <asp:HyperLink runat="server" NavigateUrl='<%# "~/Uploads/" + Eval("FilePath") %>' Target="_blank" download="" CssClass="crm-act crm-act-ok" ToolTip="Download"><i class="bx bx-download"></i></asp:HyperLink>
                             <asp:LinkButton runat="server" CommandName="cmd_edt" CommandArgument='<%# Eval("Id") %>' CssClass="crm-act crm-act-edit" ToolTip="Edit"><i class="bx bx-edit-alt"></i></asp:LinkButton>
                             <asp:LinkButton runat="server" CommandName="cmd_dlt" CommandArgument='<%# Eval("Id") %>' CssClass="crm-act crm-act-del" ToolTip="Delete" OnClientClick="return confirm('Delete this document?');"><i class="bx bx-trash"></i></asp:LinkButton>
-                        </itemtemplate>
+                        </ItemTemplate>
                     </asp:TemplateField>
-                </columns>
+                </Columns>
             </asp:GridView>
         </div>
     </div>

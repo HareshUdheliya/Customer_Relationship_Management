@@ -3,96 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\login.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:login.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\register.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:register.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\usermanagement.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:usermanagement.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\tasks.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:tasks.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\notes.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:notes.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\leads.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:leads.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\followups.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:followups.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\employees.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:employees.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\userdashboard.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:userdashboard.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\default.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:default.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\documents.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:documents.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\customerdetails.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:customerdetails.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\customers.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:customers.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\customers.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
       "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:customers.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\profile.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:profile.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\leads.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:leads.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\followupcalendar.aspx.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:followupcalendar.aspx.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\customersreport.rpt||{C0EF7560-990E-4D61-B970-65A6096B6866}",
+      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:customersreport.rpt||{C0EF7560-990E-4D61-B970-65A6096B6866}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\followupcalendar.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:followupcalendar.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\followupcalendar.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:followupcalendar.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\pipeline.aspx.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:pipeline.aspx.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\pipeline.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:pipeline.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\pipeline.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:pipeline.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\site1.master.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:site1.master.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\site1.master.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:site1.master.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\site1.master||{B30AFBFF-D992-43B7-B62D-2642580A2883}",
-      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:site1.master||{B30AFBFF-D992-43B7-B62D-2642580A2883}"
+      "AbsoluteMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|c:\\users\\hsc\\source\\repos\\crm_project\\leads.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{ABA8CDE5-E4A2-487A-BB77-0F4A394CBE21}|CRM_PROJECT.csproj|solutionrelative:leads.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     }
   ],
   "DocumentGroupContainers": [
@@ -102,167 +30,27 @@
       "DocumentGroups": [
         {
           "DockedWidth": 87,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Login.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Login.aspx",
-              "RelativeDocumentMoniker": "Login.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Login.aspx",
-              "RelativeToolTip": "Login.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:26:24.717Z",
+              "DocumentIndex": 3,
+              "Title": "CustomersReport.rpt",
+              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\CustomersReport.rpt",
+              "RelativeDocumentMoniker": "CustomersReport.rpt",
+              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\CustomersReport.rpt",
+              "RelativeToolTip": "CustomersReport.rpt",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARpSURBVEhLtZRLbFRVGMd/9/2YmTuP1j6AlgYSm/Jqa\u002BVVYgxx4UKj1qAikLAgsnClYWHiCmPEsDJBY9FoAgsiGjUBMRKDimkFFSioFBZtYyl9USil0047nbn3HBczbcowFTb8b76ck\u002B/kO/9z/\u002Bf/HXiYkFIqhbklVUuXrVrduK4wXwxCCnHl8j8X\u002Bq//21O4tiBatmzbNXQzKcaSU/eNgRt3/E8PH7vohsLRwn1moRYmAEKOSTRsFw0vZBMJWURcCy9kqQ31DfVffXdm1DBNu3AfFiJYCFJKJBJkbq5qKom4Q0VpVP3482/OL15S82hhzQMTSCHzE4mUEiFBVRRinktpPExTY33d3n0HjhqGac2vuy\u002BBlCCERCBzo5AIIZBCABByDLywTWkirDQ1NTZ8e/Lc5Pz6BQmkzEf\u002Bm5VFzq1JfD8gOZEm6/uYukZ1RQxFUbT5\u002B/wPQU4KKSRSgJC56Jy6Qmt/Kyl/CkVVcR0LxzawbYNI2EZV73a\u002BakcXl9tepWdFKvT5Czmdc1rLvCzj/jjHU9/T2v8J\u002B7v3M5mZIBACISRSCKTM39M86Ps\u002Bazv0V89Eb\u002B/wxJ2etoNdocrHVviByEuRO71EMuLfoiN7gUV6JS42H/V/SCqY4s3qPZSYJXk574W2/dWXB55qKm9oXpHY6VRu2NydrFj/299D5tT0DBUJF9tSGfeTnM38gaPZJLQ47SPtDM8M05m6zJQ/zQZvE5pUMQyd3oFRjhxqfWeOoG5N841UOjgbZFKn1teFE7VV3rKuEc3\u002B6eItfjjTx0hqlAtlJ5CKT4leQkQN8evQafqT/QTZgItjHQhfsiHejGXqXCskaPv5uB/42UnTjQ5PpmlPhBRrY1202TAdro/pdA7eoCfdTp/RQY/Sw1XlKp3nOhm9NIrsFjjXbFZGG2gqW0vItegbvH0XgQrw44kvOPD\u002BnvR7b\u002B8aTM/4XdXlLk/XW2xa4WEq1Uz/\u002BQxDXTa92V66/S7Ghm7DdYExaPBK1U6eq3iJ6elM0Uues\u002BlEcozhgWvyy8MfBFHPpSzu0FijUuI5mOoy1PNbkCPlKFJBpiVGxqClYSsvrttGNOJhWQaKcs/jXLwPdE3FdS2qSnVCroZquBhBLZlTLfhDJbjSZfu63ex44jXiXpR4zMM0jaIuKkqgKAqaqmCZKp4tQNXRnBhmqh7l2A5eb3iLFx7fStyLEYtFMA0DiVLUp0UJIPf\u002BTKYlQ\u002BMSRTdxQg5lZVHWVNXxZM1mShNxYtEIpmEiABGI3JNSgKIEUkqm0z5nu3wmA4d4NMTyCpvaJQ7Pr48Ri3vEYlFM08x1u5AIeLA/kEgy2YATl2b4vT9BzaJH2FjrUF9j0NKksrxEYOo6uqblulzkOz6QFDERc9e\u002B\u002B413ldWNzW7p0pV7hebsyQQGIQvCFrh6Bs\u002BcIRHRMHUNirhlFh2dfTy7ec3cwQsINjql8fBaVVVWKXnPqaqSFUKm0zPZzNdHDsqx2zdnSxZE2y8njxbmHhr\u002BA6b\u002BDV3NpoS2AAAAAElFTkSuQmCC",
+              "WhenOpened": "2026-12-06T11:35:31.827Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Register.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Register.aspx",
-              "RelativeDocumentMoniker": "Register.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Register.aspx",
-              "RelativeToolTip": "Register.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:26:03.589Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "UserManagement.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\UserManagement.aspx",
-              "RelativeDocumentMoniker": "UserManagement.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\UserManagement.aspx",
-              "RelativeToolTip": "UserManagement.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:25:47.305Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Tasks.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Tasks.aspx",
-              "RelativeDocumentMoniker": "Tasks.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Tasks.aspx",
-              "RelativeToolTip": "Tasks.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:25:16.417Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Notes.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Notes.aspx",
-              "RelativeDocumentMoniker": "Notes.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Notes.aspx",
-              "RelativeToolTip": "Notes.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:25:00.55Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Leads.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Leads.aspx",
-              "RelativeDocumentMoniker": "Leads.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Leads.aspx",
-              "RelativeToolTip": "Leads.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:24:47.156Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Followups.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Followups.aspx",
-              "RelativeDocumentMoniker": "Followups.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Followups.aspx",
-              "RelativeToolTip": "Followups.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:24:33.173Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Employees.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Employees.aspx",
-              "RelativeDocumentMoniker": "Employees.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Employees.aspx",
-              "RelativeToolTip": "Employees.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:24:17.326Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "UserDashboard.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\UserDashboard.aspx",
-              "RelativeDocumentMoniker": "UserDashboard.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\UserDashboard.aspx",
-              "RelativeToolTip": "UserDashboard.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:24:01.548Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Default.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Default.aspx",
-              "RelativeDocumentMoniker": "Default.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Default.aspx",
-              "RelativeToolTip": "Default.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:23:42.12Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Documents.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Documents.aspx",
-              "RelativeDocumentMoniker": "Documents.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Documents.aspx",
-              "RelativeToolTip": "Documents.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:23:22.604Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "CustomerDetails.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\CustomerDetails.aspx",
-              "RelativeDocumentMoniker": "CustomerDetails.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\CustomerDetails.aspx",
-              "RelativeToolTip": "CustomerDetails.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:23:03.634Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
               "Title": "Customers.aspx",
               "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Customers.aspx",
               "RelativeDocumentMoniker": "Customers.aspx",
@@ -270,141 +58,46 @@
               "RelativeToolTip": "Customers.aspx",
               "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:22:45.891Z",
+              "WhenOpened": "2026-12-06T11:17:33.545Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "Profile.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Profile.aspx",
-              "RelativeDocumentMoniker": "Profile.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Profile.aspx",
-              "RelativeToolTip": "Profile.aspx",
+              "DocumentIndex": 0,
+              "Title": "Customers.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Customers.aspx.cs",
+              "RelativeDocumentMoniker": "Customers.aspx.cs",
+              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Customers.aspx.cs",
+              "RelativeToolTip": "Customers.aspx.cs",
+              "ViewState": "AgIAAFgAAAAAAAAAAAA/wBYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T11:14:05.717Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Leads.aspx",
+              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Leads.aspx",
+              "RelativeDocumentMoniker": "Leads.aspx",
+              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Leads.aspx",
+              "RelativeToolTip": "Leads.aspx",
               "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:22:21.496Z",
+              "WhenOpened": "2026-12-06T06:05:40.453Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "FollowupCalendar.aspx.designer.cs",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\FollowupCalendar.aspx.designer.cs",
-              "RelativeDocumentMoniker": "FollowupCalendar.aspx.designer.cs",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\FollowupCalendar.aspx.designer.cs",
-              "RelativeToolTip": "FollowupCalendar.aspx.designer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAowA4AAAABAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "Leads.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Leads.aspx.cs",
+              "RelativeDocumentMoniker": "Leads.aspx.cs",
+              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Leads.aspx.cs",
+              "RelativeToolTip": "Leads.aspx.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-08T07:19:57.614Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "FollowupCalendar.aspx.cs",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\FollowupCalendar.aspx.cs",
-              "RelativeDocumentMoniker": "FollowupCalendar.aspx.cs",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\FollowupCalendar.aspx.cs",
-              "RelativeToolTip": "FollowupCalendar.aspx.cs",
-              "ViewState": "AgIAAPAAAAAAAAAAAAAowAsBAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-08T07:19:48.29Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "Pipeline.aspx.designer.cs",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Pipeline.aspx.designer.cs",
-              "RelativeDocumentMoniker": "Pipeline.aspx.designer.cs",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Pipeline.aspx.designer.cs",
-              "RelativeToolTip": "Pipeline.aspx.designer.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAAAowCsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-08T07:19:04.291Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "Pipeline.aspx.cs",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Pipeline.aspx.cs",
-              "RelativeDocumentMoniker": "Pipeline.aspx.cs",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Pipeline.aspx.cs",
-              "RelativeToolTip": "Pipeline.aspx.cs",
-              "ViewState": "AgIAABcBAAAAAAAAAAAowDUBAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-08T07:18:43.125Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Pipeline.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Pipeline.aspx",
-              "RelativeDocumentMoniker": "Pipeline.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Pipeline.aspx",
-              "RelativeToolTip": "Pipeline.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:18:21.288Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "Site1.Master.designer.cs",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Site1.Master.designer.cs",
-              "RelativeDocumentMoniker": "Site1.Master.designer.cs",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Site1.Master.designer.cs",
-              "RelativeToolTip": "Site1.Master.designer.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAA7wCMAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-08T07:17:40.803Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "Site1.Master.cs",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Site1.Master.cs",
-              "RelativeDocumentMoniker": "Site1.Master.cs",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Site1.Master.cs",
-              "RelativeToolTip": "Site1.Master.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-08T07:17:03.922Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "FollowupCalendar.aspx",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\FollowupCalendar.aspx",
-              "RelativeDocumentMoniker": "FollowupCalendar.aspx",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\FollowupCalendar.aspx",
-              "RelativeToolTip": "FollowupCalendar.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-05T16:41:05.876Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "Site1.Master",
-              "DocumentMoniker": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Site1.Master",
-              "RelativeDocumentMoniker": "Site1.Master",
-              "ToolTip": "C:\\Users\\HSC\\source\\repos\\CRM_PROJECT\\Site1.Master",
-              "RelativeToolTip": "Site1.Master",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-08T07:15:27.739Z",
+              "WhenOpened": "2026-12-06T06:02:13.478Z",
               "EditorCaption": ""
             }
           ]

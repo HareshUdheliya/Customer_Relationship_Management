@@ -8,7 +8,7 @@
 
     <asp:Literal ID="litMsg" runat="server" />
 
-    <%-- HERO --%>
+  
     <div class="crm-cust-hero">
         <div class="d-flex align-items-center gap-3 flex-wrap">
             <div class="crm-avatar-lg">
@@ -29,7 +29,7 @@
         </div>
     </div>
 
-    <%-- STATS --%>
+    
     <div class="row g-3 mb-4">
         <div class="col-sm-4">
             <div class="card crm-stat-card">
@@ -71,7 +71,6 @@
 
     <div class="row g-4">
 
-        <%-- LEFT COLUMN --%>
         <div class="col-lg-4">
             <div class="card crm-panel mb-4">
                 <div class="card-header crm-panel-head">
@@ -129,7 +128,7 @@
             </div>
         </div>
 
-        <%-- RIGHT COLUMN --%>
+       
         <div class="col-lg-8">
 
             <div class="card crm-panel mb-4">

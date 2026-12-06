@@ -26,15 +26,13 @@ namespace CRM_PROJECT
 
             if (!IsPostBack)
             {
-                // start with the current month
+               
                 ViewState["month"] = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
                 drawAll();
             }
         }
 
-        // ---------------------------------------------------------------
-        // helper methods
-        // ---------------------------------------------------------------
+      
 
         bool isAdmin()
         {
@@ -51,7 +49,7 @@ namespace CRM_PROJECT
             return ds;
         }
 
-        // extra condition so a normal user sees only his own customers' follow-ups
+        
         string scope()
         {
             if (isAdmin()) return "";
@@ -71,10 +69,7 @@ namespace CRM_PROJECT
             return d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         }
 
-        // ---------------------------------------------------------------
-        // draw everything
-        // ---------------------------------------------------------------
-
+        
         void drawAll()
         {
             drawCalendar();
@@ -87,7 +82,7 @@ namespace CRM_PROJECT
             DateTime first = (DateTime)ViewState["month"];
             DateTime next = first.AddMonths(1);
             int daysInMonth = DateTime.DaysInMonth(first.Year, first.Month);
-            int startColumn = (int)first.DayOfWeek;   // Sunday = 0 ... Saturday = 6
+            int startColumn = (int)first.DayOfWeek;   
 
             litMonth.Text = first.ToString("MMMM yyyy", CultureInfo.InvariantCulture);
 
@@ -96,7 +91,7 @@ namespace CRM_PROJECT
                 + "where f.FollowupDate >= '" + sqlDate(first) + "' and f.FollowupDate < '" + sqlDate(next) + "'"
                 + scope() + " order by f.Id");
 
-            // follow-ups of every day (index 1 to 31)
+            
             System.Collections.Generic.List<DataRow>[] dayRows = new System.Collections.Generic.List<DataRow>[32];
             for (int i = 0; i < 32; i++) dayRows[i] = new System.Collections.Generic.List<DataRow>();
 
@@ -106,7 +101,7 @@ namespace CRM_PROJECT
             Table tbl = new Table();
             tbl.CssClass = "cal-table";
 
-            // header row : Sun ... Sat  (rendered inside <thead>)
+            
             TableHeaderRow head = new TableHeaderRow();
             head.TableSection = TableRowSection.TableHeader;
             foreach (string dn in new string[] { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" })
@@ -123,7 +118,7 @@ namespace CRM_PROJECT
 
             int cell = 0;
 
-            // empty boxes before day 1
+            
             for (int i = 0; i < startColumn; i++)
             {
                 TableCell empty = new TableCell();
@@ -151,7 +146,7 @@ namespace CRM_PROJECT
                 num.Controls.Add(new LiteralControl(day.ToString()));
                 td.Controls.Add(num);
 
-                // show only 3 items per day, the rest as "+ more"
+                
                 for (int k = 0; k < dayRows[day].Count && k < 3; k++)
                 {
                     DataRow r = dayRows[day][k];
@@ -179,7 +174,6 @@ namespace CRM_PROJECT
                 cell++;
             }
 
-            // empty boxes after the last day
             while (cell % 7 != 0)
             {
                 TableCell empty = new TableCell();
@@ -192,7 +186,6 @@ namespace CRM_PROJECT
             phCalendar.Controls.Add(tbl);
         }
 
-        // small list used by "Today" and "Overdue" boxes
         void bindList(Repeater rpt, Panel emptyPanel, DataTable dt, bool showDate)
         {
             DataTable list = new DataTable();
@@ -237,9 +230,6 @@ namespace CRM_PROJECT
             bindList(rptOverdue, pnlOverdueEmpty, d.Tables[0], true);
         }
 
-        // ---------------------------------------------------------------
-        // button events
-        // ---------------------------------------------------------------
 
         protected void btnPrev_Click(object sender, EventArgs e)
         {
